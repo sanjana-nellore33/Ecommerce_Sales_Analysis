@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Sales Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>E-Commerce Sales Analysis</h1>
+        <p>Sales Performance and Business Insights Dashboard</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/charts">Visualizations</a>
+        <a href="/data">Sales Data</a>
+        <a href="/setup">About Project</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Welcome to the Sales Dashboard</h2>
+            <p>Explore sales performance, customer activity and product trends.</p>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <p>£{{ "{:,.2f}".format(stats["total_revenue"] or 0) }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p>{{ "{:,}".format(stats["total_orders"] or 0) }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <p>{{ "{:,}".format(stats["total_customers"] or 0) }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <p>{{ "{:,}".format(stats["total_transactions"] or 0) }}</p>
+            </div>
+
+        </section>
+
+        <!-- Business Insights -->
+        <section class="table-section">
+
+            <h2>Business Insights</h2>
+
+            <div class="insights-container">
+
+                <div class="insight-card">
+                    <h3>Top Performing Product</h3>
+                    <p>{{ insights["top_product"] }}</p>
+                    <span>Highest revenue-generating product</span>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Top Performing Country</h3>
+                    <p>{{ insights["top_country"] }}</p>
+                    <span>Country contributing the most revenue</span>
+                </div>
+
+                <div class="insight-card">
+                    <h3>Average Order Value</h3>
+                    <p>£{{ "{:,.2f}".format(insights["average_order_value"] or 0) }}</p>
+                    <span>Average revenue generated per order</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Top Products -->
+        <section class="table-section">
+
+            <h2>Top 5 Products by Revenue</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Total Revenue (£)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product["Description"] }}</td>
+                        <td>{{ "{:,.2f}".format(product["Revenue"]) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- Top Countries -->
+        <section class="table-section">
+
+            <h2>Top 5 Countries by Revenue</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Total Revenue (£)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for country in countries %}
+                    <tr>
+                        <td>{{ country["Country"] }}</td>
+                        <td>{{ "{:,.2f}".format(country["Revenue"]) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>E-Commerce Sales Analysis | Data Analytics Project</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Visualizations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sales Visualizations</h1>
+        <p>Explore patterns and trends in e-commerce sales</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/charts">Visualizations</a>
+        <a href="/data">Sales Data</a>
+        <a href="/setup">About Project</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Data Analysis Charts</h2>
+            <p>Visual insights generated using Python, Matplotlib and Seaborn.</p>
+        </section>
+
+        <section class="charts-container">
+
+            {% for chart in chart_files %}
+            <div class="chart-card">
+                <h3>
+                    {% if chart == "monthly_revenue.png" %}
+                        Monthly Revenue Trend
+                    {% elif chart == "top_products.png" %}
+                        Top 10 Products by Revenue
+                    {% elif chart == "top_countries.png" %}
+                        Top 10 Countries by Revenue
+                    {% elif chart == "monthly_orders.png" %}
+                        Monthly Order Count
+                    {% endif %}
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='charts/' + chart) }}"
+                    alt="{{ chart }}"
+                >
+            </div>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>E-Commerce Sales Analysis | Data Analytics Project</p>
+    </footer>
+
+</body>
+</html>

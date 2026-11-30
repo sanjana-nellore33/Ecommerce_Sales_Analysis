@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>About the Project</h1>
+        <p>E-Commerce Sales Analysis and Business Intelligence</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/charts">Visualizations</a>
+        <a href="/data">Sales Data</a>
+        <a href="/setup">About Project</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Project Overview</h2>
+            <p>
+                This project analyzes e-commerce transaction data to identify
+                sales trends, popular products, customer behavior and
+                country-wise business performance.
+            </p>
+        </section>
+
+        <section class="table-section">
+            <h2>Technologies Used</h2>
+            <ul>
+                <li>Python – Data processing and backend</li>
+                <li>Pandas and NumPy – Data cleaning and analysis</li>
+                <li>Matplotlib and Seaborn – Data visualization</li>
+                <li>SQLite – Database management</li>
+                <li>Flask – Web application backend</li>
+                <li>HTML and CSS – User interface</li>
+            </ul>
+        </section>
+
+        <section class="table-section">
+            <h2>Data Processing Steps</h2>
+            <ol>
+                <li>Dataset collection from Kaggle.</li>
+                <li>Missing value handling.</li>
+                <li>Duplicate removal.</li>
+                <li>Invalid transaction removal.</li>
+                <li>Outlier handling using IQR.</li>
+                <li>Revenue calculation.</li>
+                <li>Data storage in SQLite.</li>
+                <li>SQL-based analysis and visualization.</li>
+            </ol>
+        </section>
+
+        <section class="table-section">
+            <h2>Project Features</h2>
+            <ul>
+                <li>Sales performance dashboard.</li>
+                <li>Revenue and order statistics.</li>
+                <li>Top-selling product analysis.</li>
+                <li>Country-wise revenue analysis.</li>
+                <li>Interactive web navigation.</li>
+                <li>Cleaned transaction data display.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>E-Commerce Sales Analysis | Data Analytics Project</p>
+    </footer>
+
+</body>
+</html>

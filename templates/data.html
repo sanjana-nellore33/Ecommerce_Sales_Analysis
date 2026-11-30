@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Data</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sales Transaction Data</h1>
+        <p>Explore cleaned e-commerce transaction records</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/charts">Visualizations</a>
+        <a href="/data">Sales Data</a>
+        <a href="/setup">About Project</a>
+    </nav>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Cleaned Dataset</h2>
+            <p>Showing the first 100 records from the SQLite sales database.</p>
+        </section>
+
+        <section class="table-section">
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invoice No</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Unit Price (£)</th>
+                            <th>Revenue (£)</th>
+                            <th>Country</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            <td>{{ record["InvoiceNo"] }}</td>
+                            <td>{{ record["Description"] }}</td>
+                            <td>{{ record["Quantity"] }}</td>
+                            <td>{{ "%.2f"|format(record["UnitPrice"]) }}</td>
+                            <td>{{ "%.2f"|format(record["Revenue"]) }}</td>
+                            <td>{{ record["Country"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>E-Commerce Sales Analysis | Data Analytics Project</p>
+    </footer>
+
+</body>
+</html>
