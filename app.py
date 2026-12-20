@@ -79,8 +79,7 @@ def create_database_indexes():
         connection.close()
 
 
-# Create indexes when the application starts
-create_database_indexes()
+
 
 
 # ----------------------------------
