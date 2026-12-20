@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-Commerce Sales Analysis</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
@@ -26,7 +28,10 @@
 
         <section class="welcome">
             <h2>Welcome to the Sales Dashboard</h2>
-            <p>Explore sales performance, customer activity and product trends.</p>
+            <p>
+                Explore sales performance, customer activity
+                and product trends.
+            </p>
         </section>
 
         <!-- Dashboard Statistics -->
@@ -75,7 +80,11 @@
 
                 <div class="insight-card">
                     <h3>Average Order Value</h3>
-                    <p>£{{ "{:,.2f}".format(insights["average_order_value"] or 0) }}</p>
+                    <p>
+                        £{{ "{:,.2f}".format(
+                            insights["average_order_value"] or 0
+                        ) }}
+                    </p>
                     <span>Average revenue generated per order</span>
                 </div>
 
@@ -83,53 +92,71 @@
 
         </section>
 
-        <!-- Top Products -->
+        <!-- Top 5 Products -->
         <section class="table-section">
 
             <h2>Top 5 Products by Revenue</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Total Revenue (£)</th>
-                    </tr>
-                </thead>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Total Revenue (£)</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    {% for product in products %}
-                    <tr>
-                        <td>{{ product["Description"] }}</td>
-                        <td>{{ "{:,.2f}".format(product["Revenue"]) }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td class="product-name">
+                                {{ product["Description"] }}
+                            </td>
+                            <td class="revenue-value">
+                                £{{ "{:,.2f}".format(product["Revenue"]) }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="2">No product data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 
-        <!-- Top Countries -->
+        <!-- Top 5 Countries -->
         <section class="table-section">
 
             <h2>Top 5 Countries by Revenue</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Country</th>
-                        <th>Total Revenue (£)</th>
-                    </tr>
-                </thead>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Country</th>
+                            <th>Total Revenue (£)</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    {% for country in countries %}
-                    <tr>
-                        <td>{{ country["Country"] }}</td>
-                        <td>{{ "{:,.2f}".format(country["Revenue"]) }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    <tbody>
+                        {% for country in countries %}
+                        <tr>
+                            <td>{{ country["Country"] }}</td>
+                            <td class="revenue-value">
+                                £{{ "{:,.2f}".format(country["Revenue"]) }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="2">No country data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
 
         </section>
 

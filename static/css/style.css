@@ -1,8 +1,14 @@
 
+/* General Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -10,8 +16,11 @@ body {
     background: #f4f6fb;
     color: #263247;
     line-height: 1.6;
+    width: 100%;
+    overflow-x: hidden;
 }
 
+/* Header */
 header {
     background: linear-gradient(135deg, #172554, #2563eb);
     color: white;
@@ -24,6 +33,11 @@ header h1 {
     margin-bottom: 8px;
 }
 
+header p {
+    font-size: 16px;
+}
+
+/* Navigation */
 nav {
     background: #111827;
     display: flex;
@@ -44,12 +58,15 @@ nav a:hover {
     background: #2563eb;
 }
 
+/* Main Content */
 main {
+    width: 100%;
     max-width: 1200px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
+/* Welcome and Table Sections */
 .welcome,
 .table-section {
     background: white;
@@ -57,17 +74,20 @@ main {
     border-radius: 12px;
     margin-bottom: 25px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    min-width: 0;
 }
 
 .welcome h2,
 .table-section h2 {
     color: #1e40af;
     margin-bottom: 15px;
+    font-size: 22px;
 }
 
+/* Dashboard Statistics */
 .stats-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 30px;
 }
@@ -79,6 +99,7 @@ main {
     text-align: center;
     border-bottom: 4px solid #2563eb;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    min-width: 0;
 }
 
 .stat-card h3 {
@@ -94,10 +115,10 @@ main {
     overflow-wrap: anywhere;
 }
 
-/* Business insights */
+/* Business Insights */
 .insights-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -106,6 +127,7 @@ main {
     padding: 22px;
     border-radius: 10px;
     border-left: 4px solid #2563eb;
+    min-width: 0;
 }
 
 .insight-card h3 {
@@ -120,6 +142,7 @@ main {
     font-weight: bold;
     margin-bottom: 8px;
     overflow-wrap: anywhere;
+    word-break: normal;
 }
 
 .insight-card span {
@@ -128,16 +151,26 @@ main {
 }
 
 /* Tables */
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 600px;
+    min-width: 0;
+    table-layout: fixed;
 }
 
-th, td {
+th,
+td {
     padding: 13px;
     border-bottom: 1px solid #e2e8f0;
     text-align: left;
+    overflow-wrap: anywhere;
 }
 
 th {
@@ -145,18 +178,29 @@ th {
     color: white;
 }
 
-tr:hover {
-    background: #eff6ff;
+th:first-child,
+td:first-child {
+    width: 65%;
 }
 
-.table-wrapper {
-    overflow-x: auto;
+th:last-child,
+td:last-child {
+    width: 35%;
+}
+
+.revenue-value {
+    white-space: normal;
+    font-weight: 600;
+}
+
+tr:hover {
+    background: #eff6ff;
 }
 
 /* Charts */
 .charts-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
 }
 
@@ -165,6 +209,7 @@ tr:hover {
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    min-width: 0;
 }
 
 .chart-card h3 {
@@ -174,11 +219,14 @@ tr:hover {
 
 .chart-card img {
     width: 100%;
+    max-width: 100%;
     height: auto;
     display: block;
 }
 
-ul, ol {
+/* Lists */
+ul,
+ol {
     padding-left: 25px;
 }
 
@@ -186,6 +234,7 @@ li {
     margin-bottom: 10px;
 }
 
+/* Footer */
 footer {
     background: #111827;
     color: white;
@@ -194,23 +243,208 @@ footer {
     margin-top: 40px;
 }
 
+/* Tablet Layout */
 @media (max-width: 850px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
+
+    main {
+        padding: 0 15px;
     }
 
-    .insights-container,
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .insights-container {
+        grid-template-columns: 1fr;
+    }
+
     .charts-container {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 500px) {
-    .stats-container {
-        grid-template-columns: 1fr;
+/* Mobile Layout */
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 15px;
     }
 
     header h1 {
         font-size: 24px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        gap: 5px;
+        padding: 10px 5px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    main {
+        margin: 18px auto;
+        padding: 0 12px;
+    }
+
+    .welcome,
+    .table-section {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .welcome h2,
+    .table-section h2 {
+        font-size: 19px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        padding: 18px 8px;
+    }
+
+    .stat-card h3 {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .stat-card p {
+        font-size: 19px;
+    }
+
+    .insights-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .insight-card {
+        padding: 16px;
+    }
+
+    .insight-card h3 {
+        font-size: 14px;
+    }
+
+    .insight-card p {
+        font-size: 18px;
+    }
+
+    /* Keep product and country tables inside the phone width */
+    table {
+        width: 100%;
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 10px 7px;
+    }
+
+    th:first-child,
+    td:first-child {
+        width: 60%;
+    }
+
+    th:last-child,
+    td:last-child {
+        width: 40%;
+    }
+
+    .revenue-value {
+        font-size: 12px;
+    }
+
+    .chart-card {
+        padding: 14px;
+    }
+
+    footer {
+        font-size: 13px;
+        padding: 16px 10px;
+    }
+}
+
+/* Very Small Phones */
+@media (max-width: 380px) {
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 7px 8px;
+    }
+
+    .stat-card p {
+        font-size: 21px;
+    }
+
+    .table-section {
+        padding: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+}
+
+/* Sales Data Page - Table Layout Fix */
+.sales-data-table {
+    width: 100%;
+    min-width: 850px;
+    table-layout: auto;
+    border-collapse: collapse;
+}
+
+.sales-data-table th,
+.sales-data-table td {
+    padding: 13px;
+    text-align: left;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.sales-data-table th {
+    background: #1e40af;
+    color: white;
+}
+
+.sales-data-table th:first-child,
+.sales-data-table td:first-child,
+.sales-data-table th:last-child,
+.sales-data-table td:last-child {
+    width: auto;
+}
+
+.sales-data-table td:nth-child(2) {
+    white-space: normal;
+    min-width: 250px;
+}
+
+/* Phone screens */
+@media (max-width: 600px) {
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sales-data-table {
+        min-width: 850px;
     }
 }
